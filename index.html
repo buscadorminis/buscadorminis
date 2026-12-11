@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#07142d">
+  <meta name="description" content="Buscador Minis: ofertas de miniaturas selecionadas pela Scuderia Collection.">
+  <title>Buscador Minis | Scuderia Collection</title>
+  <style>
+    :root{color-scheme:dark;--navy:#07142d;--mid:#102b68;--panel:#0d204a;--line:#274271;--red:#e84545;--text:#f5f8ff;--muted:#b9c8e8}
+    *{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(ellipse at 40% -10%,#1a3f89,transparent 52%),var(--navy);color:var(--text)}
+    a{color:inherit}header{border-bottom:1px solid #ffffff20;background:#07142ddc}.wrap{max-width:1200px;margin:auto;padding:0 20px}.header-inner{display:flex;gap:18px;align-items:center;justify-content:space-between;padding:14px 0}
+    .logo{width:min(360px,55vw);height:auto}.insta{font-weight:700;text-decoration:none;border:1px solid #607bb4;padding:11px 15px;border-radius:999px;white-space:nowrap}
+    .hero{padding:45px 0 28px}.eyebrow{font-size:.75rem;text-transform:uppercase;letter-spacing:.2em;color:#f27777;font-weight:800}.hero h1{font-size:clamp(2.3rem,6vw,4.7rem);letter-spacing:-.04em;line-height:1.06;margin:12px 0}.hero h1 span{color:#ff6262}.hero p{max-width:780px;line-height:1.6;color:var(--muted)}
+    .toolbar{padding:18px;border:1px solid #405787;border-radius:18px;background:#0b1c41;display:grid;grid-template-columns:2fr 1fr 1fr;gap:14px}
+    label{display:block;color:#c9d5f2;font-size:.8rem;font-weight:700;margin-bottom:7px}.field{width:100%;height:46px;color:#fff;background:#07142d;border:1px solid #4c6093;border-radius:10px;padding:0 12px;font:inherit}.field:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid #f08080;outline-offset:3px}
+    .summary{display:flex;gap:12px;align-items:center;justify-content:space-between;margin:30px 0 15px;flex-wrap:wrap}.summary h2{margin:0}.secondary{color:var(--muted);font-size:.9rem}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px;margin-bottom:42px}.card{border:1px solid #2f497a;background:#10214b;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}.photo{aspect-ratio:4/3;background:#f5f5f5;display:grid;place-items:center;color:#45546b;font-size:.9rem;text-align:center;padding:10px}.photo img{width:100%;height:100%;object-fit:contain}.card-main{padding:16px;display:flex;flex-direction:column;gap:11px;flex:1}.store{color:#ff9898;letter-spacing:.1em;text-transform:uppercase;font-size:.7rem;font-weight:800}.title{font-size:1rem;font-weight:750;line-height:1.35;margin:0;overflow-wrap:anywhere}.price{font-size:1.65rem;font-weight:850;margin-top:auto}.old{text-decoration:line-through;color:#b5c3db;font-size:.85rem}.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--red);border:0;border-radius:10px;padding:13px 15px;color:white;font-weight:800;text-decoration:none;cursor:pointer;font:inherit}.btn:disabled{opacity:.5;cursor:not-allowed}.empty{padding:30px;border:1px dashed #5c76ad;border-radius:15px;color:#c7d2ec;margin:20px 0 42px}.note{border-top:1px solid #364775;padding:22px 0 36px;line-height:1.65;color:#bfcae1;font-size:.84rem}
+    @media(max-width:1000px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:720px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{grid-template-columns:1fr}.insta{font-size:.75rem;padding:10px}.logo{width:min(250px,52vw)}}@media(max-width:460px){.grid{grid-template-columns:1fr}.hero{padding:30px 0}.summary{align-items:start}.logo{width:60vw}.insta{font-size:.7rem}}
+  </style>
+</head>
+<body>
+<header><div class="wrap header-inner"><a href="/" aria-label="Página inicial do Buscador Minis"><img class="logo" src="logo-scuderia.webp" alt="Scuderia Collection"></a><a class="insta" href="https://www.instagram.com/scuderia_143/" target="_blank" rel="noopener noreferrer">@scuderia_143</a></div></header>
+<main class="wrap"><section class="hero"><div class="eyebrow">Buscador Minis • Garimpo para colecionadores</div><h1>Miniaturas e <span>boas ofertas</span><br>em um só lugar.</h1><p>Confira miniaturas cadastradas e verificadas pela Scuderia Collection. A lista muda conforme novos achados são selecionados; preços e disponibilidade devem ser conferidos na loja.</p></section>
+<section class="toolbar" aria-label="Filtros das ofertas"><div><label for="q">Buscar modelo ou marca</label><input id="q" class="field" placeholder="Ex.: Ferrari, Mini GT, Hot Wheels" type="search"></div><div><label for="store">Loja</label><select id="store" class="field"><option value="">Todas as lojas</option><option value="amazon">Amazon</option><option value="mercado_livre">Mercado Livre</option></select></div><div><label for="sort">Ordenar</label><select id="sort" class="field"><option value="recent">Mais recentes</option><option value="price-asc">Menor preço</option><option value="price-desc">Maior preço</option><option value="name">Nome</option></select></div></section>
+<section aria-live="polite"><div class="summary"><h2>Ofertas selecionadas</h2><span class="secondary" id="count">Carregando catálogo…</span></div><div id="offers" class="grid"></div><div class="empty" id="message" hidden></div></section>
+<footer class="note">Publicidade: alguns links são de afiliados e podem gerar comissão para a Scuderia Collection sem custo adicional ao comprador. Os valores são informativos e podem mudar a qualquer momento. A compra é realizada diretamente no site do vendedor. <span id="updated"></span></footer>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const formatBRL = value => new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'}).format(value);
+let offers=[];
+function safeLink(url){try{const u=new URL(url);const host=u.hostname.toLowerCase();const domains=['amazon.com.br','amzn.to','mercadolivre.com.br','mercadolivre.com','meli.la'];return u.protocol==='https:'&&domains.some(d=>host===d||host.endsWith('.'+d))?u.href:null}catch{return null}}
+function make(tag,classname,text){const e=document.createElement(tag);if(classname)e.className=classname;if(text!==undefined)e.textContent=text;return e}
+function refresh(){const q=$('q').value.trim().toLocaleLowerCase('pt-BR'),store=$('store').value,sort=$('sort').value;const list=offers.filter(o=>(!store||o.marketplace===store)&&String(o.title||'').toLocaleLowerCase('pt-BR').includes(q));list.sort((a,b)=>sort==='price-asc'?a.price-b.price:sort==='price-desc'?b.price-a.price:sort==='name'?String(a.title).localeCompare(String(b.title),'pt-BR'):String(b.updated_at||'').localeCompare(String(a.updated_at||'')));
+const grid=$('offers');grid.replaceChildren();$('count').textContent=`${list.length} oferta${list.length===1?'':'s'}`;
+$('message').hidden=list.length!==0;$('message').textContent=offers.length===0?'Ainda não há ofertas reais publicadas. O robô atualizará este espaço quando a sincronização estiver habilitada.':'Nenhum produto corresponde aos filtros selecionados.';
+for(const o of list){const card=make('article','card'),photo=make('div','photo'),imageURL=typeof o.image_url==='string'&&o.image_url.startsWith('https://')?o.image_url:null;if(imageURL){const img=make('img');img.src=imageURL;img.alt=String(o.title||'Miniatura');img.loading='lazy';img.referrerPolicy='no-referrer';img.addEventListener('error',()=>photo.replaceChildren(make('span','', 'Imagem indisponível')));photo.append(img)}else photo.append(make('span','','Foto não disponível'));
+const body=make('div','card-main');body.append(make('div','store',o.marketplace==='amazon'?'Amazon':'Mercado Livre'),make('h3','title',String(o.title||'')));
+if(Number(o.old_price)>Number(o.price))body.append(make('div','old',formatBRL(o.old_price)));
+body.append(make('div','price',formatBRL(o.price)));
+const link=safeLink(o.affiliate_url);if(link){const a=make('a','btn','Ver oferta');a.href=link;a.target='_blank';a.rel='noopener noreferrer nofollow sponsored';body.append(a)}else{const button=make('button','btn','Link indisponível');button.disabled=true;body.append(button)}
+card.append(photo,body);grid.append(card)} }
+async function load(){try{const res=await fetch(`./catalog.json?v=${Date.now()}`,{cache:'no-store'});if(!res.ok)throw new Error('Catálogo ainda não publicado');const obj=await res.json();if(obj.schema_version!==1||!Array.isArray(obj.offers))throw new Error('Formato incompatível');offers=obj.offers.filter(x=>x&&typeof x.title==='string'&&typeof x.price==='number'&&x.price>0&&x.status!=='inactive');if(obj.generated_at){const d=new Date(obj.generated_at);if(!Number.isNaN(d.getTime()))$('updated').textContent='Última atualização do catálogo: '+d.toLocaleString('pt-BR',{timeZone:'America/Sao_Paulo'})+'.'}}catch(err){$('message').hidden=false;$('message').textContent='Não foi possível carregar o catálogo. Verifique se catalog.json está publicado no GitHub Pages.';console.warn(err)}refresh()}
+['q','store','sort'].forEach(id=>$(id).addEventListener(id==='q'?'input':'change',refresh));load();
+</script>
+</body></html>
